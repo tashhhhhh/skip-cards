@@ -22,3 +22,5 @@ skipped_cards_id = []
 action = QAction("Skip card", mw)
 qconnect(action.triggered, skip_card)
 mw.form.menuCol.addAction(action)
+
+gui_hooks.reviewer_will_end.append(show_skipped_cards)
