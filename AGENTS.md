@@ -17,9 +17,10 @@ An Anki add-on that allows you to skip cards you don't want to review at that mo
 
 ## Git, Review & Verification Policy
 
-<!-- control-center:fragment id="git-and-review" version="1" -->
+<!-- control-center:fragment id="git-and-review" version="2" -->
 - **Branching**: Work on Conventional Branches (`feat/...`, `fix/...`, `chore/...`, or an exact user-supplied name).
 - **Merging**: **Never merge to the default branch until the user explicitly approves.** Merge with `git merge --no-ff` (never squash), commit message `merge: <what landed>` with a short body and `Co-authored-by: tashhhhhh <tashhhhhh@users.noreply.github.com>`.
+- **Verify live PR status before citing unmerged PRs**: Always check live GitHub state (`gh pr view <N> --json state,mergedAt` or `gh pr list --state open`, per the `verify-pr-status` skill) on the current turn before mentioning any PR as open, pending, or unmerged—users merge PRs between turns, so cached memory causes false "merge PR #X" prompts.
 - **Honest verification boundaries**: Always separate what ran and passed here from untested environments, devices, or external integrations.
 <!-- /control-center:fragment -->
 
@@ -30,8 +31,7 @@ An Anki add-on that allows you to skip cards you don't want to review at that mo
 - **"Never forget" trigger**: When the user asks to remember a rule permanently, invoke `.agents/skills/never-forget/SKILL.md` (never leave durable rules only in chat).
 - **Session boot & compaction shield**: On Turn 1 of every session and after compaction/reopen, invoke `.agents/skills/session-resume/SKILL.md`. Before ending/pausing a session, run `.agents/skills/session-handoff/SKILL.md` (write-ahead `.agents/HANDOFF.md` `<=120` lines).
 <!-- /control-center:fragment -->
-<!-- control-center:fragment id="planning-and-ux" version="2" -->
-- **Reviewable `.md` artifacts for questions & choices (not `ask_question` modals)**: When prompting the user with questions or design options, prefer a reviewable `.md` artifact (`RequestFeedback: true` for the "Implement"/Proceed button) listing options and recommended defaults, and expect answers as inline comments (avoid `ask_question` modals, which can glitch/block sessions). Always flip `RequestFeedback: false` once answered/approved so mobile clients do not keep popping up stale feedback widgets.
+<!-- control-center:fragment id="planning-and-ux" version="5" -->
 - **Cloud startup network**: Keep Turbo mode enabled (or allowlist `pypi.org`, `files.pythonhosted.org`, `registry.npmjs.org`) so `.agents/environment.json` does not fail DNS resolution on fresh cloud VM cold starts.
 <!-- /control-center:fragment -->
 - **Subagent context firewall**: Delegate broad exploration to read-only `researcher` subagents; run a fresh-context `verifier` before opening non-trivial PRs. Prefer lean CLIs (`gh`, `git`, `pytest`, `jq`) over heavy MCP servers.
